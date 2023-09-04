@@ -49,7 +49,7 @@ sudo systemctl restart sshd
 - only git and docker
 - Docker: See also https://docs.docker.com/engine/install/centos/
 
-```
+```shell
 # for clone repositories
 sudo dnf install -y git
 
