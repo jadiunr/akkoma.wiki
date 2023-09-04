@@ -12,8 +12,11 @@
 ## Setup Akkoma instance
 
 - Set up VPS instances as you see fit
-- **From now on, we will assume that you are using the RHEL family.**
+- **From now on, we will assume that you are using the RHEL family**
     - The commands wouldn't be that different no matter whichever one you use, would they?
+- **Don't forget to set up your Firewall before you begin**
+    - For Linode/Vultr and the like: iptables is a pain in the ass, so put it off for now and set up a firewall in the control panel for now.
+        - Sometimes firewalld is enabled by default. You can use it if you like, but I hate it to death.
 
 ### Create user
 
