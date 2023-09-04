@@ -6,7 +6,7 @@
 ## Choose Operating System
 
 - RHEL families (Fedora/CentOS Stream/Alma/Rocky), Debian/Ubuntu, or SUSE...?
-- Choose your favourite curses!
+- Choose your favourite curses! (or what you're accustomed to using)
     - We will use Docker in anyway, so it doesn't matter what we use
 
 ## Setup Akkoma instance
@@ -18,7 +18,7 @@
     - For Linode/Vultr and the like: iptables is a pain in the ass, so put it off for now and set up a firewall in the control panel for now.
         - Sometimes firewalld is enabled by default. You can use it if you like, but I hate it to death.
 
-### Create user
+### Create user, put SSH key, sshd configuration
 
 - If you don't have it, make it.
 - Don't operate everything root because it's creepy.
@@ -44,4 +44,26 @@ sudo vim /etc/ssh/sshd_config
 sudo systemctl restart sshd
 ```
 
-TBD
+### Install packages
+
+- only git and docker
+- Docker: See also https://docs.docker.com/engine/install/centos/
+
+```
+# for clone repositories
+sudo dnf install -y git
+
+# docker
+sudo dnf config-manager --add-repo https://download.docker.com/linux/centos/docker-ce.repo
+sudo dnf install -y docker-ce docker-ce-cli containerd.io docker-buildx-plugin docker-compose-plugin
+sudo systemctl enable --now docker
+## This isn't a recommendation, but I don't want to type sudo over and over and over and over and over and over again.
+sudo usermod -aG docker jadiunr
+
+# I'm not saying anything bad, so put it in.
+sudo dnf install -y bash-completion
+```
+
+### Setup Akkoma with Docker
+
+https://docs.akkoma.dev/stable/installation/docker_en/
