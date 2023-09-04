@@ -1,4 +1,4 @@
-## Choose VPSes
+## Choose VPSes (or Cloud Platforms)
 
 - Vultr, Linode, AWS/GCP (Goldenbullet Cloud Platform) etc...
 - Choose whatever you like
