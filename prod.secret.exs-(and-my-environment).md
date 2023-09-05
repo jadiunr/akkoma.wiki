@@ -1,6 +1,12 @@
-This one is, well, difficult.
+## My environment
 
-## Example (and my environment)
+- VPS: Linode 2GB (Swap: 4GB)
+- Email delivery: SendGrid
+- Object Storage: Cloudflare R2
+
+## prod.secret.exs example
+
+This one is, well, difficult.
 
 ```elixir
 import Config
