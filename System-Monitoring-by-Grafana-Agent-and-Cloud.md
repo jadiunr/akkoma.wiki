@@ -133,6 +133,36 @@ metrics:
   wal_directory: /tmp/grafana-agent-wal
 ```
 
+## Monitoring preparation: Caddy
+
+- Put this global config
+
+```
+{
+  servers {
+    metrics
+  }
+  admin :2019
+}
+
+akkoma-example.com {
+...
+```
+
+## Monitoring preparation: PostgreSQL
+
+- Must use this options `logging_collector=on` , `log_file_mode=0640`
+    - https://github.com/jadiunr/akkoma/blob/a5ee77d6b4a562dab2b10b761e1c0452fd2cc0a1/docker-compose.override.yml#L18
+- And operate like the following scumbag shitbags.
+
+```shell
+sudo usermod -aG jadiunr grafana-agent
+chmod 750 /home/jadiunr
+chmod 750 /home/jadiunr/akkoma
+chmod 750 /home/jadiunr/akkoma/pgdata
+chmod 750 /home/jadiunr/akkoma/pgdata/log
+```
+
 ## Grafana Cloud
 
 - See https://grafana.com/docs/grafana-cloud/monitor-infrastructure/integrations/install-and-manage-integrations/
